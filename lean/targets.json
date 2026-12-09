@@ -24,6 +24,30 @@
           "value": "该猜想考察最大多流能否计算最小割熵的带符号线性组合。两个前提都针对同一线性泛函在可行多流上的取值。"
         }
       },
+      "review": {
+        "boundary_cases": "The target allows k=0 and arbitrary finite vertex types, retains c(u,u)=0, includes all Finset regions including the empty set, and uses an attained finite cut minimum. The max condition is exactly singleton saturation and adds no higher-region saturation.",
+        "correspondence": {
+          "conclusion": "For every IsMaxMultiflow, the target concludes dotProduct α (minCut cap b) = dotProduct α (subflow n), which is R(S)=R(V) with the target's finite-set representation.",
+          "correspondence": "Real signed coefficients express the source difference of weighted sums by positive and negative parts. The graph cuts count each crossing once. Feasible pair flows conserve flux at every nonendpoint and obey shared capacity. Crossing pairs give each subflow, and max multiflows saturate every singleton.",
+          "definitions": "The frozen README defines R, S_I, multiflows, V_I, and max multiflows. Target.lean encodes minCut, IsMultiflow, subflow, and IsMaxMultiflow over finite types with the same boundary and capacity data.",
+          "hypotheses": "The target universally quantifies finite vtx, k, cap, b, and real coefficients, then assumes symmetric loopless nonnegative capacity, nonnegativity of dotProduct α (subflow n) for every multiflow, and a multiflow with a nonzero value.",
+          "reviewer": "site-review-Wr7MRxXzgPVsdMtlYP-OcT6k-KL9HlhiqTBPgaObx90",
+          "scope": "The source remains registered as an open conjecture with Bao and Harper credited as proposers. The fixed TrureTuring result proves the negation for the finite 2-graph specialization using a five-boundary weighted star.",
+          "source_statement": "Bao and Harper state Conjecture 1 in §3.2 with equations (3.21)–(3.23). Footnote 5 names 2-graphs among the allowed geometries, and the target registers the ordinary finite 2-graph specialization."
+        },
+        "dependencies": "The comparison uses the fixed paper, frozen README, frozen Target.lean and supplied KaTeX 0.19.1 records. The target imports Mathlib. The subsequent disproof cites the fixed TrureTuring declaration.",
+        "domains": "All quantifiers and domains are finite vertex types, Fin k boundary indices, real capacities, real pair flows, nonnegative thread amounts, Finset regions, and real coefficient functions on regions. The embedding b is injective.",
+        "evidence": {
+          "audit_sha256": "c49266e7551db17cd66a6bc2a06a696f1de79b123d0b5464e84023b78bf2c7af",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f95baedde20f453b82b296e61080b55d5a5f5106818ddc335931add0ed9de7c4"
+        },
+        "nonvacuity": "The second premise explicitly supplies a feasible multiflow with nonzero coefficient value. The fixed witness in the upstream declaration satisfies this premise and is also a max multiflow, so the refutation does not rely on an empty feasible set.",
+        "preparer": "site-publication-471e232c139fe888a1670c74e841d076fd6684e3",
+        "reviewer": "site-review-Wr7MRxXzgPVsdMtlYP-OcT6k-KL9HlhiqTBPgaObx90",
+        "source_sha256": "f1ee28bb0fcd3f30bcef0a9ca06546b2b58ae10a60945a5bd4f365b458d670f8",
+        "target_digest": "074c32e0ce8a7d8112bfe14bdcf89de70727dd3b512e6329f1cde2405e004fee"
+      },
       "source": {
         "authors": [
           "Ning Bao",
@@ -35,7 +59,7 @@
         "revision": "471e232c139fe888a1670c74e841d076fd6684e3",
         "sha256": "f1ee28bb0fcd3f30bcef0a9ca06546b2b58ae10a60945a5bd4f365b458d670f8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "074c32e0ce8a7d8112bfe14bdcf89de70727dd3b512e6329f1cde2405e004fee"
     }
   }
