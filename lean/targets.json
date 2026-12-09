@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192311-F0F9-BaoHarperConjecture1Finite2GraphMultiflow",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For arbitrary real coefficients $\\alpha_I$, indexed by the subsets $I\\subseteq[k]$, put $R(x)=\\sum_{I\\subseteq[k]}\\alpha_I x_I$. Prove or disprove the following assertion for every finite 2-graph with the boundary and capacity data below and every such choice of coefficients.\n\nIf $R(V)\\ge0$ for every multiflow and $R(V)\\ne0$ for at least one multiflow, then every max multiflow satisfies\n$$\nR(S)=R(V).\n$$",
+          "title": "Bao–Harper Conjecture 1 on entropy combinations of max multiflows in finite 2-graphs",
+          "value": "The conjecture asks when a maximum multiflow can compute a signed combination of min-cut entropies. The two hypotheses concern the same functional evaluated on all feasible multiflows."
+        },
+        "zh": {
+          "statement": "对由子集 $I\\subseteq[k]$ 索引的任意实系数 $\\alpha_I$，定义 $R(x)=\\sum_{I\\subseteq[k]}\\alpha_I x_I$。证明或否证该断言对每个满足下列边界与容量条件的有限 2-图及每组这样的系数均成立。\n\n若每个多流均满足 $R(V)\\ge0$，且至少一个多流满足 $R(V)\\ne0$，则每个最大多流均满足\n$$\nR(S)=R(V).\n$$",
+          "title": "Bao–Harper 猜想 1 关于有限 2-图的最大多流与熵的线性组合",
+          "value": "该猜想考察最大多流能否计算最小割熵的带符号线性组合。两个前提都针对同一线性泛函在可行多流上的取值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ning Bao",
+          "Jonathan Harper"
+        ],
+        "locator": "arXiv:2012.07872v1, §3.2, Conjecture 1, equations (3.21)–(3.23) and footnote 5, printed p. 18 (PDF p. 19). Footnote 5 includes 2-graphs.",
+        "path": "README.md",
+        "prior_credit": "Ning Bao and Jonathan Harper posed Conjecture 1 in arXiv:2012.07872v1. TrureTuring formalized a refutation using the Ingleton linear combination on a five-boundary weighted star.",
+        "revision": "471e232c139fe888a1670c74e841d076fd6684e3",
+        "sha256": "f1ee28bb0fcd3f30bcef0a9ca06546b2b58ae10a60945a5bd4f365b458d670f8"
+      },
+      "state": "preparing",
+      "target_digest": "074c32e0ce8a7d8112bfe14bdcf89de70727dd3b512e6329f1cde2405e004fee"
+    }
+  }
 }
