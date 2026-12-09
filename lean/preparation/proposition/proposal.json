@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For arbitrary real coefficients $\\alpha_I$, indexed by the subsets $I\\subseteq[k]$, put $R(x)=\\sum_{I\\subseteq[k]}\\alpha_I x_I$. Prove or disprove the following assertion for every finite 2-graph with the boundary and capacity data below and every such choice of coefficients.",
+      "id": "linear-combination",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (vtx : Type) [Fintype vtx] [DecidableEq vtx] (k : ℕ)\n    (cap : vtx → vtx → ℝ) (b : Fin k ↪ vtx) (α : Finset (Fin k) → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X$ be a finite vertex set, $k\\ge 0$ an integer, and $b:[k]\\hookrightarrow X$ an injective boundary labelling, where $[k]=\\{i\\in\\mathbb N:i<k\\}$. Let $c:X\\times X\\to\\mathbb R$ be symmetric and nonnegative with $c(u,u)=0$.",
+      "id": "cut-data",
+      "lean_fragment": "  ∀ (vtx : Type) [Fintype vtx] [DecidableEq vtx] (k : ℕ)\n    (cap : vtx → vtx → ℝ) (b : Fin k ↪ vtx) (α : Finset (Fin k) → ℝ),\n    (∀ u v, cap u v = cap v u) →\n    (∀ u, cap u u = 0) →\n    (∀ u v, 0 ≤ cap u v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $I\\subseteq[k]$, set\n$$\nS_I=\\min_{W\\subseteq X,\\ b^{-1}(W)=I}\\;\\sum_{u\\in W,\\,v\\notin W} c(u,v).\n$$",
+      "id": "cut-minimum",
+      "lean_fragment": "def BaoHarperMultiflow.cutValue {vtx : Type} [Fintype vtx] [DecidableEq vtx]\n    (cap : vtx → vtx → ℝ) (w : Finset vtx) : ℝ :=\n  ∑ u : vtx, ∑ v : vtx, if u ∈ w ∧ v ∉ w then cap u v else 0\n\ndef BaoHarperMultiflow.admissibleCuts {vtx : Type} [Fintype vtx] [DecidableEq vtx] {k : ℕ}\n    (b : Fin k ↪ vtx) (s : Finset (Fin k)) : Finset (Finset vtx) :=\n  Finset.univ.filter (fun w => ∀ i, b i ∈ w ↔ i ∈ s)\n\nnoncomputable def BaoHarperMultiflow.minCut {vtx : Type} [Fintype vtx] [DecidableEq vtx] {k : ℕ}\n    (cap : vtx → vtx → ℝ) (b : Fin k ↪ vtx) (s : Finset (Fin k)) : ℝ :=\n  (BaoHarperMultiflow.admissibleCuts b s).image (BaoHarperMultiflow.cutValue cap) |>.min' (by\n    classical\n    refine ⟨BaoHarperMultiflow.cutValue cap (Finset.image b s), ?_⟩\n    apply Finset.mem_image.mpr\n    refine ⟨Finset.image b s, ?_, rfl⟩\n    delta BaoHarperMultiflow.admissibleCuts\n    simp only [Finset.mem_filter, Finset.mem_univ, true_and]\n    intro i\n    exact b.injective.mem_finset_image)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A multiflow assigns to each $i<j$ an antisymmetric real flow $f_{ij}$ on $X\\times X$ and a thread amount $N_{ij}\\ge0$. The divergence $\\sum_{v\\in X} f_{ij}(u,v)$ is $N_{ij}$ at $b(i)$, $-N_{ij}$ at $b(j)$, and zero elsewhere. The shared capacity bound is $\\sum_{i<j}|f_{ij}(u,v)|\\le c(u,v)$ for all $u,v\\in X$.",
+      "id": "multiflow",
+      "lean_fragment": "def BaoHarperMultiflow.IsMultiflow {vtx : Type} [Fintype vtx] [DecidableEq vtx]\n    {k : ℕ} (cap : vtx → vtx → ℝ) (b : Fin k ↪ vtx)\n    (f : Fin k → Fin k → vtx → vtx → ℝ) (n : Fin k → Fin k → ℝ) : Prop :=\n  (∀ i j u v, i < j → f i j u v = -f i j v u) ∧\n  (∀ i j u, i < j → u ≠ b i → u ≠ b j → ∑ v : vtx, f i j u v = 0) ∧\n  (∀ i j, i < j → 0 ≤ n i j ∧\n    (∑ v : vtx, f i j (b i) v = n i j) ∧\n    (∑ v : vtx, f i j (b j) v = -n i j)) ∧\n  (∀ u v, (∑ i : Fin k, ∑ j : Fin k,\n    if i < j then |f i j u v| else 0) ≤ cap u v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For this multiflow, let $V_I$ be the sum of $N_{ij}$ over the pairs $i<j$ with exactly one index in $I$.",
+      "id": "subflow",
+      "lean_fragment": "def BaoHarperMultiflow.subflow {k : ℕ} (n : Fin k → Fin k → ℝ) (s : Finset (Fin k)) : ℝ :=\n  ∑ i ∈ s, ∑ j : Fin k, if j ∉ s then if i < j then n i j else n j i else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A max multiflow satisfies $V_{\\{i\\}}=S_{\\{i\\}}$ for every $i\\in[k]$.",
+      "id": "max-condition",
+      "lean_fragment": "def BaoHarperMultiflow.IsMaxMultiflow {vtx : Type} [Fintype vtx] [DecidableEq vtx]\n    {k : ℕ} (cap : vtx → vtx → ℝ) (b : Fin k ↪ vtx)\n    (f : Fin k → Fin k → vtx → vtx → ℝ) (n : Fin k → Fin k → ℝ) : Prop :=\n  BaoHarperMultiflow.IsMultiflow cap b f n ∧ ∀ i, BaoHarperMultiflow.subflow n {i} = BaoHarperMultiflow.minCut cap b {i}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $R(V)\\ge0$ for every multiflow and $R(V)\\ne0$ for at least one multiflow, then every max multiflow satisfies\n$$\nR(S)=R(V).\n$$",
+      "id": "conclusion",
+      "lean_fragment": "    (∀ f n, BaoHarperMultiflow.IsMultiflow cap b f n → dotProduct α (BaoHarperMultiflow.subflow n) ≥ 0) →\n    (∃ f n, BaoHarperMultiflow.IsMultiflow cap b f n ∧ dotProduct α (BaoHarperMultiflow.subflow n) ≠ 0) →\n    ∀ f n, BaoHarperMultiflow.IsMaxMultiflow cap b f n →\n      dotProduct α (BaoHarperMultiflow.minCut cap b) = dotProduct α (BaoHarperMultiflow.subflow n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-471e232c139fe888a1670c74e841d076fd6684e3",
+  "reading": {
+    "en": {
+      "contribution": "The registered statement fixes finite vertex sets, injective boundary labels, symmetric nonnegative capacities, cut minima, antisymmetric pair flows, shared capacities, subflows, and singleton-saturating max multiflows. Its formulas match the frozen README and Target.lean.",
+      "credit": "Ning Bao and Jonathan Harper are credited with Conjecture 1 in arXiv:2012.07872v1. The later finite 2-graph refutation is credited to the fixed TrureTuring declaration at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "The paper asks whether a signed entropy combination is reproduced by every max multiflow when its multiflow value is universally nonnegative and nonzero somewhere. The frozen finite 2-graph target preserves this open-problem motivation.",
+      "statement": "For arbitrary real coefficients $\\alpha_I$, indexed by the subsets $I\\subseteq[k]$, put $R(x)=\\sum_{I\\subseteq[k]}\\alpha_I x_I$. Prove or disprove the following assertion for every finite 2-graph with the boundary and capacity data below and every such choice of coefficients.\n\nIf $R(V)\\ge0$ for every multiflow and $R(V)\\ne0$ for at least one multiflow, then every max multiflow satisfies\n$$\nR(S)=R(V).\n$$",
+      "title": "Bao–Harper Conjecture 1 on entropy combinations of max multiflows in finite 2-graphs"
+    },
+    "zh": {
+      "contribution": "登记命题明确固定有限顶点集、单射边界标号、对称非负容量、割最小值、反对称成对流、共享容量、多流子流以及逐个单点饱和的最大多流。公式与冻结 README 和 Target.lean 一致。",
+      "credit": "猜想 1 的提出者是 arXiv:2012.07872v1 中的 Ning Bao 与 Jonathan Harper。后续有限 2-图否证归于固定 TrureTuring 声明，版本为 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5。",
+      "motivation": "论文询问：当某个带符号熵线性组合在所有多流上非负且至少一次非零时，是否每个最大多流都能复现它。冻结的有限 2-图目标保留了这个开放问题的动机。",
+      "statement": "对由子集 $I\\subseteq[k]$ 索引的任意实系数 $\\alpha_I$，定义 $R(x)=\\sum_{I\\subseteq[k]}\\alpha_I x_I$。证明或否证该断言对每个满足下列边界与容量条件的有限 2-图及每组这样的系数均成立。\n\n若每个多流均满足 $R(V)\\ge0$，且至少一个多流满足 $R(V)\\ne0$，则每个最大多流均满足\n$$\nR(S)=R(V).\n$$",
+      "title": "Bao–Harper 猜想 1 关于有限 2-图的最大多流与熵的线性组合"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192311-F0F9-BaoHarperConjecture1Finite2GraphMultiflow",
+  "review_scope": {
+    "boundary_cases": "The target allows k=0 and arbitrary finite vertex types, retains c(u,u)=0, includes all Finset regions including the empty set, and uses an attained finite cut minimum. The max condition is exactly singleton saturation and adds no higher-region saturation.",
+    "correspondence": {
+      "conclusion": "For every IsMaxMultiflow, the target concludes dotProduct α (minCut cap b) = dotProduct α (subflow n), which is R(S)=R(V) with the target's finite-set representation.",
+      "correspondence": "Real signed coefficients express the source difference of weighted sums by positive and negative parts. The graph cuts count each crossing once. Feasible pair flows conserve flux at every nonendpoint and obey shared capacity. Crossing pairs give each subflow, and max multiflows saturate every singleton.",
+      "definitions": "The frozen README defines R, S_I, multiflows, V_I, and max multiflows. Target.lean encodes minCut, IsMultiflow, subflow, and IsMaxMultiflow over finite types with the same boundary and capacity data.",
+      "hypotheses": "The target universally quantifies finite vtx, k, cap, b, and real coefficients, then assumes symmetric loopless nonnegative capacity, nonnegativity of dotProduct α (subflow n) for every multiflow, and a multiflow with a nonzero value.",
+      "reviewer": "site-review-Wr7MRxXzgPVsdMtlYP-OcT6k-KL9HlhiqTBPgaObx90",
+      "scope": "The source remains registered as an open conjecture with Bao and Harper credited as proposers. The fixed TrureTuring result proves the negation for the finite 2-graph specialization using a five-boundary weighted star.",
+      "source_statement": "Bao and Harper state Conjecture 1 in §3.2 with equations (3.21)–(3.23). Footnote 5 names 2-graphs among the allowed geometries, and the target registers the ordinary finite 2-graph specialization."
+    },
+    "dependencies": "The comparison uses the fixed paper, frozen README, frozen Target.lean and supplied KaTeX 0.19.1 records. The target imports Mathlib. The subsequent disproof cites the fixed TrureTuring declaration.",
+    "domains": "All quantifiers and domains are finite vertex types, Fin k boundary indices, real capacities, real pair flows, nonnegative thread amounts, Finset regions, and real coefficient functions on regions. The embedding b is injective.",
+    "nonvacuity": "The second premise explicitly supplies a feasible multiflow with nonzero coefficient value. The fixed witness in the upstream declaration satisfies this premise and is also a max multiflow, so the refutation does not rely on an empty feasible set.",
+    "preparer": "site-publication-471e232c139fe888a1670c74e841d076fd6684e3",
+    "reviewer": "site-review-Wr7MRxXzgPVsdMtlYP-OcT6k-KL9HlhiqTBPgaObx90",
+    "source_sha256": "f1ee28bb0fcd3f30bcef0a9ca06546b2b58ae10a60945a5bd4f365b458d670f8",
+    "target_digest": "074c32e0ce8a7d8112bfe14bdcf89de70727dd3b512e6329f1cde2405e004fee"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ning Bao",
+      "Jonathan Harper"
+    ],
+    "locator": "arXiv:2012.07872v1, §3.2, Conjecture 1, equations (3.21)–(3.23) and footnote 5, printed p. 18 (PDF p. 19). Footnote 5 includes 2-graphs.",
+    "path": "README.md",
+    "prior_credit": "Ning Bao and Jonathan Harper posed Conjecture 1 in arXiv:2012.07872v1. TrureTuring formalized a refutation using the Ingleton linear combination on a five-boundary weighted star.",
+    "revision": "471e232c139fe888a1670c74e841d076fd6684e3",
+    "sha256": "f1ee28bb0fcd3f30bcef0a9ca06546b2b58ae10a60945a5bd4f365b458d670f8"
+  },
+  "source_digest": "f1ee28bb0fcd3f30bcef0a9ca06546b2b58ae10a60945a5bd4f365b458d670f8",
+  "sources": {
+    "README.md": {
+      "sha256": "f1ee28bb0fcd3f30bcef0a9ca06546b2b58ae10a60945a5bd4f365b458d670f8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/- Bao and Harper, arXiv:2012.07872v1, §3.2, Conjecture 1, in the finite\n   2-graph setting of footnote 5. Definitions adapted from TrureTuring,\n   D5/S3/Entropy/BitThreadIngletonMultiflowRefutation.lean\n   at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. -/\n\ndef BaoHarperMultiflow.cutValue {vtx : Type} [Fintype vtx] [DecidableEq vtx]\n    (cap : vtx → vtx → ℝ) (w : Finset vtx) : ℝ :=\n  ∑ u : vtx, ∑ v : vtx, if u ∈ w ∧ v ∉ w then cap u v else 0\n\ndef BaoHarperMultiflow.admissibleCuts {vtx : Type} [Fintype vtx] [DecidableEq vtx] {k : ℕ}\n    (b : Fin k ↪ vtx) (s : Finset (Fin k)) : Finset (Finset vtx) :=\n  Finset.univ.filter (fun w => ∀ i, b i ∈ w ↔ i ∈ s)\n\nnoncomputable def BaoHarperMultiflow.minCut {vtx : Type} [Fintype vtx] [DecidableEq vtx] {k : ℕ}\n    (cap : vtx → vtx → ℝ) (b : Fin k ↪ vtx) (s : Finset (Fin k)) : ℝ :=\n  (BaoHarperMultiflow.admissibleCuts b s).image (BaoHarperMultiflow.cutValue cap) |>.min' (by\n    classical\n    refine ⟨BaoHarperMultiflow.cutValue cap (Finset.image b s), ?_⟩\n    apply Finset.mem_image.mpr\n    refine ⟨Finset.image b s, ?_, rfl⟩\n    delta BaoHarperMultiflow.admissibleCuts\n    simp only [Finset.mem_filter, Finset.mem_univ, true_and]\n    intro i\n    exact b.injective.mem_finset_image)\n\ndef BaoHarperMultiflow.IsMultiflow {vtx : Type} [Fintype vtx] [DecidableEq vtx]\n    {k : ℕ} (cap : vtx → vtx → ℝ) (b : Fin k ↪ vtx)\n    (f : Fin k → Fin k → vtx → vtx → ℝ) (n : Fin k → Fin k → ℝ) : Prop :=\n  (∀ i j u v, i < j → f i j u v = -f i j v u) ∧\n  (∀ i j u, i < j → u ≠ b i → u ≠ b j → ∑ v : vtx, f i j u v = 0) ∧\n  (∀ i j, i < j → 0 ≤ n i j ∧\n    (∑ v : vtx, f i j (b i) v = n i j) ∧\n    (∑ v : vtx, f i j (b j) v = -n i j)) ∧\n  (∀ u v, (∑ i : Fin k, ∑ j : Fin k,\n    if i < j then |f i j u v| else 0) ≤ cap u v)\n\ndef BaoHarperMultiflow.subflow {k : ℕ} (n : Fin k → Fin k → ℝ) (s : Finset (Fin k)) : ℝ :=\n  ∑ i ∈ s, ∑ j : Fin k, if j ∉ s then if i < j then n i j else n j i else 0\n\ndef BaoHarperMultiflow.IsMaxMultiflow {vtx : Type} [Fintype vtx] [DecidableEq vtx]\n    {k : ℕ} (cap : vtx → vtx → ℝ) (b : Fin k ↪ vtx)\n    (f : Fin k → Fin k → vtx → vtx → ℝ) (n : Fin k → Fin k → ℝ) : Prop :=\n  BaoHarperMultiflow.IsMultiflow cap b f n ∧ ∀ i, BaoHarperMultiflow.subflow n {i} = BaoHarperMultiflow.minCut cap b {i}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (vtx : Type) [Fintype vtx] [DecidableEq vtx] (k : ℕ)\n    (cap : vtx → vtx → ℝ) (b : Fin k ↪ vtx) (α : Finset (Fin k) → ℝ),\n    (∀ u v, cap u v = cap v u) →\n    (∀ u, cap u u = 0) →\n    (∀ u v, 0 ≤ cap u v) →\n    (∀ f n, BaoHarperMultiflow.IsMultiflow cap b f n → dotProduct α (BaoHarperMultiflow.subflow n) ≥ 0) →\n    (∃ f n, BaoHarperMultiflow.IsMultiflow cap b f n ∧ dotProduct α (BaoHarperMultiflow.subflow n) ≠ 0) →\n    ∀ f n, BaoHarperMultiflow.IsMaxMultiflow cap b f n →\n      dotProduct α (BaoHarperMultiflow.minCut cap b) = dotProduct α (BaoHarperMultiflow.subflow n)\n",
+    "state": "preparing",
+    "target_digest": "074c32e0ce8a7d8112bfe14bdcf89de70727dd3b512e6329f1cde2405e004fee"
+  },
+  "target_id": "proposition"
+}
