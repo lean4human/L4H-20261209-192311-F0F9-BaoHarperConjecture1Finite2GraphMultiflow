@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The coefficient family includes empty and full regions. Those regions have zero min-cut and subflow value, and their coefficients therefore contribute zero.",
+      "clause": "linear-combination",
+      "conclusion": "The target's equality of dotProduct α with minCut and subflow is exactly R(S)=R(V), with the source's direction retained.",
+      "definitions": "The source's R(x)=Σ_{I⊆[k]} α_I x_I is represented by dotProduct α on the Finset-indexed subflow or minCut functions. The real coefficient domain is preserved.",
+      "dependencies": "Equations (3.21) and (3.22) define the two evaluations. The frozen target applies the same dotProduct coefficient family to both minCut and subflow.",
+      "hypotheses": "Equations (3.21) and (3.22) form the same difference of nonnegative weighted sums. Positive and negative parts represent every real regional coefficient, so signed weights impose the same condition.",
+      "nonvacuity": "The existential multiflow premise is explicit in the target and is later witnessed by the fixed star refutation, so this clause does not become vacuous.",
+      "quantifiers": "The source ranges over arbitrary coefficient families and every finite 2-graph instance. Target.lean universally quantifies vtx, k, cap, b, and α before introducing the two premises.",
+      "scope_and_credit": "Bao and Harper receive credit for the signed-combination conjecture. The frozen claim specializes it to their ordinary 2-graph case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The embedding admits k=0, and missing edges are represented by capacity zero. The zero diagonal ensures that there are no loop capacities.",
+      "clause": "cut-data",
+      "conclusion": "The minCut term used in the final equality supplies the S-side value for every coefficient-indexed region, so the cut definition feeds the same R(S) expression.",
+      "definitions": "Fintype vtx supplies all vertices for finite sums. Fin k models indices below k and b is an embedding that distinguishes the boundary vertices.",
+      "dependencies": "The ordinary 2-graph convention is in §1, positive edge weights are in Definition 2, and Conjecture 1 footnote 5 explicitly includes 2-graphs.",
+      "hypotheses": "The target assumptions require cap symmetry, cap u u=0, and 0≤cap u v for all ordered vertex pairs, matching the stated capacity conditions.",
+      "nonvacuity": "These capacity and boundary constraints permit positive edge capacities and internal vertices. The fixed star uses both features with five distinct boundary labels.",
+      "quantifiers": "The source fixes an arbitrary finite X and k≥0 with an injective b:[k]↪X. Target.lean has Fintype vtx, arbitrary k, and b : Fin k ↪ vtx.",
+      "scope_and_credit": "The target is the ordinary finite graph specialization of the geometries named by Ning Bao and Jonathan Harper in footnote 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For empty I and full I, the empty cut and full cut respectively show that the minimum is zero under nonnegative capacities.",
+      "clause": "cut-minimum",
+      "conclusion": "The attained minCut value gives each S_I on the entropy side of the linear combination.",
+      "definitions": "The preimage condition is ∀ i, b i ∈ w ↔ i ∈ s. cutValue sums cap u v with u in W and v outside W, counting each crossing once.",
+      "dependencies": "Footnote 5 takes entropies from min-cuts, and §3.1 discusses min-cuts for graph singleton entropies. The precise finite form is at Target.lean lines 10–28.",
+      "hypotheses": "The cut uses the same symmetric nonnegative capacity and the fixed embedding b. The two sides of the cut determine the orientation used in the sum.",
+      "nonvacuity": "Finset.image b s is admissible because b is injective. The finite family of admissible cuts thus has an attained minimum.",
+      "quantifiers": "For each subset I of the boundary, minimize over all vertex subsets W whose boundary preimage under b is exactly I.",
+      "scope_and_credit": "The cut interpretation specializes Bao and Harper’s graph setting. The Target.lean header credits the adapted fixed TrureTuring definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The i<j guard leaves the lower-triangular and diagonal entries unused. With at most one boundary label the shared load sum is zero.",
+      "clause": "multiflow",
+      "conclusion": "IsMultiflow determines feasibility in both functional hypotheses and also forms the first conjunct of IsMaxMultiflow.",
+      "definitions": "IsMultiflow records antisymmetry, zero divergence away from the two labelled endpoints, endpoint divergences n i j and -n i j, nonnegative n i j, and the shared absolute-load bound.",
+      "dependencies": "Section 2.1 gives the multiflow conditions and the end of Theorem 2 extends them to 2-graphs. Target.lean lines 30–39 express the finite real pair-flow constraints.",
+      "hypotheses": "An undirected feasible multiflow has zero pair divergence at all other vertices, including other boundary labels, and the sum of absolute pair loads respects each edge capacity.",
+      "nonvacuity": "The all-zero pair data always give a feasible multiflow under nonnegative capacities. The functional premise explicitly requires a feasible nonzero evaluation.",
+      "quantifiers": "Use one representative i<j for each unordered pair. Quantify anti-symmetry over all vertex pairs, divergence over all vertices, and shared load over each ordered vertex pair.",
+      "scope_and_credit": "This is Bao and Harper’s feasible 2-graph pair-flow setting. The adapted finite Lean definitions are credited to the fixed TrureTuring source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair entirely inside or outside I contributes zero. In particular the empty and full regions have subflow zero.",
+      "clause": "subflow",
+      "conclusion": "The crossing-pair sum is V_I, whose dot product with the real coefficients gives R(V) in both premises and the conclusion.",
+      "definitions": "subflow reads the nonnegative thread amount with the two indices in increasing order, regardless of which endpoint is inside the region.",
+      "dependencies": "Definition 1 and equation (2.3) select crossing threads, and equation (2.6) illustrates that within-region threads are excluded. Target.lean implements this at lines 41–42.",
+      "hypotheses": "The input n is the thread family from the corresponding multiflow. Feasibility supplies nonnegativity for every counted amount.",
+      "nonvacuity": "A positive thread amount can contribute to a region separating its endpoints. The cited fixed witness has a feasible nonzero value for the full functional.",
+      "quantifiers": "For any region I, enumerate i in I and j outside I so that each unordered crossing pair appears once.",
+      "scope_and_credit": "The subflow definition specializes the regional subflow of Bao and Harper to ordinary pair threads.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=0 the singleton equalities range over the empty index set. For all k the same minCut operation computes each singleton cut.",
+      "clause": "max-condition",
+      "conclusion": "The target concludes coefficient-weighted min-cut values equal coefficient-weighted subflow values, which is the exact R(S)=R(V) assertion for every max multiflow.",
+      "definitions": "IsMaxMultiflow is IsMultiflow together with subflow n {i}=minCut cap b {i} for every i. This is the source's simultaneous singleton saturation.",
+      "dependencies": "The max definition is anchored to frozen Target.lean and the upstream declaration lines 62–65. The paper anchor is §2.1 equation (2.4) and §3.2 equation (3.23).",
+      "hypotheses": "No additional saturation for two-party or larger regions is inserted. The source's warning that higher-party subflows need not be maximal is respected.",
+      "nonvacuity": "The upstream witness_max lemma establishes singleton saturation for the explicit counterexample, so the universal max-multiflow conclusion is tested on an actual max multiflow.",
+      "quantifiers": "The source requires the equality for all max multiflows. Target.lean concludes under ∀ f n, IsMaxMultiflow cap b f n, retaining the universal direction.",
+      "scope_and_credit": "Bao and Harper define max multiflows through simultaneous singleton saturation. The cited upstream proof supplies an explicit instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k at most one, every V_I is zero because there are no boundary pairs, making the existential nonzero premise false. These boundary sizes stay in the universal domain.",
+      "clause": "conclusion",
+      "conclusion": "The frozen equality is dotProduct α (minCut cap b) = dotProduct α (subflow n), exactly matching equation (3.23) on the same real coefficients.",
+      "definitions": "R(S) is dotProduct α (minCut cap b), while R(V) is dotProduct α (subflow n). Both use the identical α and Finset region index type.",
+      "dependencies": "The original locator is arXiv v1 PDF p.19, §3.2 Conjecture 1, equations (3.21)–(3.23), with footnote 5 for 2-graphs. The upstream result is fixed at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "hypotheses": "The target requires universal multiflow nonnegativity and an existential nonzero multiflow before entering the max-multiflow conclusion, preserving premise order and scope.",
+      "nonvacuity": "The fixed star witness is feasible and singleton-saturating with R(V)=2, while the same graph has R(S)=0. The fixed declaration also supplies universal multiflow nonnegativity for the chosen graph and coefficients.",
+      "quantifiers": "The source says every max multiflow satisfies the equality after the two premises. Target.lean has the same nested implication and universal max-multiflow quantifiers.",
+      "scope_and_credit": "The positive registered proposition is the conjecture of Bao and Harper in finite 2-graphs. The separate disproof cites TrureTuring’s fixed result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f95baedde20f453b82b296e61080b55d5a5f5106818ddc335931add0ed9de7c4",
+  "repository": "lean4human/L4H-20261209-192311-F0F9-BaoHarperConjecture1Finite2GraphMultiflow",
+  "reviewer_operation": "site-review-Wr7MRxXzgPVsdMtlYP-OcT6k-KL9HlhiqTBPgaObx90",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven anchored clauses cover the complete finite 2-graph reading of arXiv:2012.07872v1, §3.2 Conjecture 1 and footnote 5. They cover the coefficient family and sign convention, graph and boundary data, admissible min-cuts, pair-flow conditions, crossing-pair subflows, singleton saturation, and the two hypotheses and universal equality conclusion. Section 2.1 and the 2-graph extension at the end of Theorem 2 supply the graph multiflow interpretation. The two accepted language versions agree with these obligations.",
+  "source_digest": "f1ee28bb0fcd3f30bcef0a9ca06546b2b58ae10a60945a5bd4f365b458d670f8",
+  "target_id": "proposition"
+}
